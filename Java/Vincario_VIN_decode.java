@@ -6,25 +6,22 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
 
 public class ConnectToVincarioAPI {
 
 	public static void main(String[] args) {
 
         String apiBaseUrl = "https://api.vincario.com/3.2";
-		String apiKey = "API_KEY";
-		String secretKey = "SECRET_KEY";
+		String apiKey = "vinc_YOUR_API_KEY";
 		String vin = "WF0MXXGBWM8R43240";
 		String action = "decode";
 
 		try {
-        	String controlSum = sha1(vin + "|" + action + "|" + apiKey + "|" + secretKey).substring(0, 10);
-			String requestUrl = apiBaseUrl + "/" + apiKey + "/" + controlSum + "/"+ action + "/" + vin + ".json";
+			String requestUrl = apiBaseUrl + "/" + action + "/" + vin + ".json";
 			URL url = new URL(requestUrl);
 			HttpURLConnection con = (HttpURLConnection) url.openConnection();
 			con.setRequestMethod("GET");
+			con.setRequestProperty("Authorization", "Bearer " + apiKey);
 
 			BufferedReader in;
 			in = new BufferedReader(new InputStreamReader(con.getInputStream()));
@@ -40,19 +37,8 @@ public class ConnectToVincarioAPI {
 			//print result
 			System.out.println(response.toString());
 
-		} catch (IOException|NoSuchAlgorithmException e) {
+		} catch (IOException e) {
 			e.printStackTrace();
 		}
 	}
-
-    static String sha1(String input) throws NoSuchAlgorithmException {
-		MessageDigest mDigest = MessageDigest.getInstance("SHA1");
-		byte[] result = mDigest.digest(input.getBytes());
-		StringBuffer sb = new StringBuffer();
-		for (int i = 0; i < result.length; i++) {
-			sb.append(Integer.toString((result[i] & 0xff) + 0x100, 16).substring(1));
-		}
-
-		return sb.toString();
-    }
 }

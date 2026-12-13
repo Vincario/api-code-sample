@@ -2,18 +2,12 @@
 // See API documentation at https://vincario.com/api-docs/3.2/
 
 function decodeVin(vin) {
-  const API_KEY = "API_KEY";    // Your API key
-  const SECRET = "SECRET_KEY";  // Your Secret key
+  const API_KEY = "vinc_YOUR_API_KEY"; // Your API key
   const apiBaseUrl = "https://api.vincario.com/3.2";
   const upperVin = vin.toUpperCase();
 
-  const control = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_1, `${upperVin}|decode|${API_KEY}|${SECRET}`)
-    .map(function (e) {
-      return ("0" + (e < 0 ? e + 256 : e).toString(16)).slice(-2)
-    })
-    .join("")
-    .slice(0, 10);
-
-  const result = UrlFetchApp.fetch(`${apiBaseUrl}/${API_KEY}/${control}/decode/${upperVin}.json`);
+  const result = UrlFetchApp.fetch(`${apiBaseUrl}/decode/${upperVin}.json`, {
+    headers: { Authorization: `Bearer ${API_KEY}` }
+  });
   return JSON.parse(result.getContentText());
 }

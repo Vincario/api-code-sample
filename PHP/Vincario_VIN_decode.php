@@ -5,14 +5,17 @@
 $vin = "WF0MXXGBWM8R43240";
 $id = "decode";
 
-$apiKey = "API_KEY";       // Your API key
-$secretKey = "API_SECRET"; // Your secret key
+$apiKey = "vinc_YOUR_API_KEY"; // Your API key
 
-$apiPrefix = "https://api.vindecoder.eu/3.2";
+$apiPrefix = "https://api.vincario.com/3.2";
 
-$controlSum = substr(sha1("{$vin}|{$id}|{$apiKey}|{$secretKey}"), 0, 10);
+$context = stream_context_create([
+    "http" => [
+        "header" => "Authorization: Bearer {$apiKey}",
+    ],
+]);
 
-$data = file_get_contents("{$apiPrefix}/{$apiKey}/{$controlSum}/decode/{$vin}.json", false);
+$data = file_get_contents("{$apiPrefix}/{$id}/{$vin}.json", false, $context);
 $result = json_decode($data);
 
 $decodedData = [];

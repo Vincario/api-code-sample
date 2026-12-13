@@ -8,18 +8,15 @@ See API documentation at https://vincario.com/api-docs/3.2/
 
 import json
 import requests
-import hashlib
 
 vin = "WF0MXXGBWM8R43240"
 
-apiKey = "API_KEY"
-secretKey = "API_SECRET"
+apiKey = "vinc_YOUR_API_KEY"
 
 apiPrefix = "https://api.vincario.com/3.2"
-id = "decode"
 
-controlSum = hashlib.sha1((vin.upper()+"|"+id+"|"+apiKey+"|"+secretKey).encode('utf-8')).hexdigest()[:10]
-url = apiPrefix+"/"+apiKey+"/"+controlSum+"/decode/"+vin.upper()+".json"
+url = apiPrefix+"/decode/"+vin.upper()+".json"
+headers = {"Authorization": "Bearer "+apiKey}
 
-json_data = requests.get(url).json()
+json_data = requests.get(url, headers=headers).json()
 print(json_data)

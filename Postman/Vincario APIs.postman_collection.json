@@ -33,11 +33,6 @@
 										"method": "GET",
 										"header": [
 											{
-												"description": "Request API key at https://vincario.com/vin-decoder/",
-												"key": "X-API-Key",
-												"value": ""
-											},
-											{
 												"key": "Accept",
 												"value": "application/json"
 											}
@@ -84,11 +79,6 @@
 										"method": "GET",
 										"header": [
 											{
-												"description": "Request API key at https://vincario.com/vin-decoder/",
-												"key": "X-API-Key",
-												"value": ""
-											},
-											{
 												"key": "Accept",
 												"value": "application/json"
 											}
@@ -114,13 +104,7 @@
 											"name": "Response example",
 											"originalRequest": {
 												"method": "GET",
-												"header": [
-													{
-														"description": "Request API key at https://vincario.com/vin-decoder/",
-														"key": "X-API-Key",
-														"value": "<string>"
-													}
-												],
+												"header": [],
 												"url": {
 													"raw": "https://api.vincario.com/3.2/stolen-check/{{VIN}}.{{format}}",
 													"protocol": "https",
@@ -186,11 +170,6 @@
 										"method": "GET",
 										"header": [
 											{
-												"description": "Request API key at https://vincario.com/vin-decoder/",
-												"key": "X-API-Key",
-												"value": ""
-											},
-											{
 												"key": "Accept",
 												"value": "application/json"
 											}
@@ -217,6 +196,16 @@
 			]
 		}
 	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{apiKey}}",
+				"type": "string"
+			}
+		]
+	},
 	"event": [
 		{
 			"listen": "prerequest",
@@ -249,6 +238,10 @@
 		{
 			"key": "format",
 			"value": "json"
+		},
+		{
+			"key": "apiKey",
+			"value": "vinc_YOUR_API_KEY"
 		}
 	]
 }

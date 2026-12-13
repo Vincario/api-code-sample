@@ -1,28 +1,22 @@
 # Sign up at https://vincario.com/create-account/ and request API keys
 # See API documentation at https://vincario.com/api-docs/3.2/
 
-install.packages (c("httr", "jsonlite", "digest"))
+install.packages (c("httr", "jsonlite"))
 library(httr)
 library(jsonlite)
-library(digest)
 
 
 apiPrefix = 'https://api.vincario.com/3.2/'
-apikey = ''         # Copy your Apikey
-secretkey = ''      # Copy your Secretkey
+apikey = 'vinc_YOUR_API_KEY'   # Copy your API key
 id = 'decode'
 vin = 'WF0MXXGBWM8R43240'
 
-# Generate control sum
-controlsumStrings = paste(vin,id,apikey,secretkey,sep="|")
-controlsum = substr(digest(controlsumStrings, "sha1", raw=FALSE, serialize=FALSE),0, 10)
-
 # Build request URL
-requestUrl = paste(apiPrefix,apikey, '/', controlsum, '/', id, '/', vin, '.json',sep="")
+requestUrl = paste(apiPrefix, id, '/', vin, '.json',sep="")
 print(requestUrl)
 
 # Send GET request
-response <- GET(requestUrl)
+response <- GET(requestUrl, add_headers(Authorization = paste("Bearer", apikey)))
 
 # Check response status
 if (status_code(response) == 200) {

@@ -2,13 +2,11 @@
 // See API documentation at https://vincario.com/api-docs/3.2/
 
 let apiPrefix = 'https://api.vincario.com/3.2';
-let apiKey = 'API_KEY'; // Your API key
-let secretKey = 'API_SECRET'; // Your secret key
+let apiKey = 'vinc_YOUR_API_KEY'; // Your API key
 let id = 'decode';
 let vin = 'WF0MXXGBWM8R43240';
 
-let controlSum = SHA1(vin + '|' + id + '|' + apiKey + '|' + secretKey).substring(0, 10);
-let url = apiPrefix + '/' + apiKey + '/' + controlSum + '/decode/' + vin + '.json';
+let url = apiPrefix + '/' + id + '/' + vin + '.json';
 
 // Create a request variable and assign a new XMLHttpRequest object to it.
 let request = new XMLHttpRequest()
@@ -16,6 +14,7 @@ let table;
 
 // Open a new connection, using the GET request on the URL endpoint
 request.open('GET', url, true)
+request.setRequestHeader('Authorization', 'Bearer ' + apiKey);
 
 request.onload = function () {
   // Begin accessing JSON data here

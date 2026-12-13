@@ -14,10 +14,9 @@
 //API
 interface VINDecoderApi {
     //Info request                                      //Decode request
-    @GET("3.2/{api}/{control}/decode/info/{vin}.json") // @GET("3.2/{api}/{control}/decode/{vin}.json")
+    @GET("3.2/decode/info/{vin}.json")                 // @GET("3.2/decode/{vin}.json")
     suspend fun vinCheck(
-        @Path("api") api: String,
-        @Path("control") control: String,
+        @Header("Authorization") authorization: String, // "Bearer vinc_YOUR_API_KEY"
         @Path("vin") vin: String                         //Decode request
     ): InfoDataModel                                    // DecodeDataModel
 }
