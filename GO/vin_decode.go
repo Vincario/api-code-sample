@@ -4,8 +4,6 @@
 package main
 
 import (
-	"crypto/sha1"
-	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"log"
@@ -14,24 +12,17 @@ import (
 
 func main() {
 	apiPrefix := "https://api.vincario.com/3.2"
-	apiKey := "API_KEY"
-	secretKey := "SECRET_KEY"
+	apiKey := "vinc_YOUR_API_KEY"
 	id := "decode"
 	vin := "WF0MXXGBWM8R43240"
 
-	// vin, id, API Key and Secret Key
-	s := vin + "|" + id + "|" + apiKey  + "|" + secretKey
-
-	h := sha1.New()
-	h.Write([]byte(s))
-	bs := h.Sum(nil)
-
-	controlSum := hex.EncodeToString(bs[0:5])
-
 	// url with API access
-	url := apiPrefix + "/" + apiKey + "/" + controlSum + "/" + id + "/" + vin + ".json"
+	url := apiPrefix + "/" + id + "/" + vin + ".json"
 
-	resp, err := http.Get(url)
+	req, _ := http.NewRequest("GET", url, nil)
+	req.Header.Set("Authorization", "Bearer "+apiKey)
+
+	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
 		log.Println("URL is incorrect", err)
 	}

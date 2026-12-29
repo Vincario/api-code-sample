@@ -1,25 +1,18 @@
 ' Sign up at https://vincario.com/create-account/ and request API keys
 ' See API documentation at https://vincario.com/api-docs/3.2/
 
-Imports System, System.Net, System.Security.Cryptography, System.Text, System.IO
+Imports System, System.Net, System.Text, System.IO
 
 Public Class Test
     Public Shared Sub Main()
         Dim proxy As New WebClient()
         Dim api As String = "https://api.vincario.com/3.2"
-        Dim apiKey As String = "API_KEY"
-        Dim secretKey As String = "API_SECRET"
+        Dim apiKey As String = "vinc_YOUR_API_KEY"
         Dim vin As String = "WF0MXXGBWM8R43245"
-        Dim id As String = "info"
 
-        ' This is one implementation of the abstract class SHA1.
-        Dim sha As SHA1 = New SHA1CryptoServiceProvider()
+        proxy.Headers.Add("Authorization", "Bearer " & apiKey)
 
-        Dim textToSha As String = String.Concat(vin, "|", id, "|", apiKey, "|", secretKey)
-        Dim sha1 As New SHA1Managed()
-        Dim controlCheckComputed As [String] = BitConverter.ToString(sha1.ComputeHash(Encoding.UTF8.GetBytes(textToSha))).Replace("-", "").Substring(0, 10)
-
-        Dim serviceUrl As String = String.Format(api & "/" & apiKey & "/" & controlCheckComputed & "/decode/info/" & vin & ".json")
+        Dim serviceUrl As String = api & "/decode/info/" & vin & ".json"
 
         Dim _data As Byte() = proxy.DownloadData(serviceUrl)
         Dim _mem As Stream = New MemoryStream(_data)
